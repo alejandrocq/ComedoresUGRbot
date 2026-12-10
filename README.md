@@ -22,7 +22,7 @@ The easiest way to run the bot is using Docker. This handles all dependencies au
 2. Edit `.env` and add your bot token and the UGR dining hall URL:
    ```bash
    BOT_TOKEN=your_bot_token_here
-   COMEDORES_URL=https://scu.ugr.es/pages/menu/comedor
+   COMEDORES_URL=https://scu.ugr.es/menu-semanal/comedor
    ```
 
 3. Create the data directory:
@@ -73,7 +73,7 @@ First of all, **you need Python 3 correctly installed on your machine**.
    node renderer.js
    ```
 
-   Verify that menu tables are being saved in `./images-new` folder.
+   Verify that menu tables are being saved in `./data/images-new` folder and `./data/menu-new.pdf` is generated.
 
 5. **Configure environment variables:**
 
@@ -85,7 +85,7 @@ First of all, **you need Python 3 correctly installed on your machine**.
    Edit it with your configuration:
    ```bash
    BOT_TOKEN=your_bot_token_here
-   COMEDORES_URL=https://scu.ugr.es/
+   COMEDORES_URL=https://scu.ugr.es/menu-semanal/comedor
    ```
 
 6. **Run the bot:**

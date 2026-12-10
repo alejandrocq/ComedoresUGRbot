@@ -8,7 +8,6 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.request as request
 from datetime import datetime, date, timedelta
 
 import telebot
@@ -39,6 +38,7 @@ DATA_PATH = 'data/'
 IMAGES_PATH = DATA_PATH + 'images/'
 NEW_IMAGES_PATH = DATA_PATH + 'images-new/'
 PDF_FILENAME = DATA_PATH + 'menu.pdf'
+NEW_PDF_FILENAME = DATA_PATH + 'menu-new.pdf'
 SUBSCRIPTIONS_FILE = DATA_PATH + 'subscriptions.txt'
 
 data_timer: threading.Timer
@@ -161,6 +161,9 @@ def load_data():
         for filename in os.listdir(NEW_IMAGES_PATH):
             os.remove(NEW_IMAGES_PATH + filename)
 
+        if os.path.exists(NEW_PDF_FILENAME):
+            os.remove(NEW_PDF_FILENAME)
+
         subprocess.run(['node', 'renderer.js'], timeout=60)
 
         # Remove old images and move new images to images path
@@ -170,20 +173,15 @@ def load_data():
             os.rename(NEW_IMAGES_PATH + filename,
                       IMAGES_PATH + unidecode(filename))
 
+        # Same as the previous PDF download: drop the old PDF if no new one
+        if os.path.exists(NEW_PDF_FILENAME):
+            os.replace(NEW_PDF_FILENAME, PDF_FILENAME)
+        elif os.path.exists(PDF_FILENAME):
+            os.remove(PDF_FILENAME)
+
         log.info('Menu images have been rendered successfully')
     except Exception as err:
         log.error('Renderer error: {0}'.format(str(err)))
-
-    # Download menu pdf
-    try:
-        f = open(PDF_FILENAME, 'wb')
-        f.write(request.urlopen(os.getenv('COMEDORES_URL', 'https://scu.ugr.es/') + '?theme=pdf')
-                .read())
-        f.close()
-        log.info(PDF_FILENAME + ' downloaded successfully')
-    except Exception as err:
-        os.remove(PDF_FILENAME)
-        log.error("Can't download pdf file: {0}".format(err.args))
 
 
 def load_subscriptions():
