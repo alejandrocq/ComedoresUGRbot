@@ -1,7 +1,7 @@
-certifi==2025.10.5
-charset-normalizer==3.4.4
-idna==3.11
-pyTelegramBotAPI==4.29.1
-requests==2.32.5
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+pyTelegramBotAPI==4.38.0
+requests==2.34.2
 Unidecode==1.4.0
-urllib3==2.5.0
+urllib3==2.8.0
